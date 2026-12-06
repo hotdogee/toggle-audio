@@ -21,10 +21,10 @@ path = "src/main.rs"
 # Both pinned exactly: `#[interface]` expands to `::windows_core::...` paths, so
 # windows-core must be a direct dependency AND the same version that `windows`
 # uses. windows-core 0.100 exists without a matching `windows` release.
-windows-core = "=0.62.2"
+windows-core = "=0.101.0"
 
 [dependencies.windows]
-version = "=0.62.2"
+version = "=0.101.0"
 features = [
     "Win32_Foundation",                   # HANDLE, FILETIME, PROPERTYKEY, E_INVALIDARG, RPC_E_CHANGED_MODE
     "Win32_Media_Audio",                  # IMMDeviceEnumerator, MMDeviceEnumerator, eRender, ERole, DEVICE_STATE_ACTIVE
