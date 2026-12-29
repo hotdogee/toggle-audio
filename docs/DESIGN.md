@@ -20,7 +20,7 @@ Non-goals for v1: tray icon, hotkey registration (G HUB owns the key), recording
 
 ## 3. Language
 
-Product: **Rust** (edition 2024, `rust-version = "1.85"`), `windows = "=0.62.2"` + `windows-core = "=0.62.2"` pinned (newer `windows-core` 0.100 has no matching `windows` release). Rationale: the benchmark survey shows startup differences between native languages are a few milliseconds, so the choice is driven by safety for the COM/unsafe surface, the ecosystem for the GUI/build/CI story and single-language maintenance. C stays as the speed reference in `bench/c`.
+Product: **Rust** (edition 2024, `rust-version = "1.85"`), `windows = "=0.101.0"` + `windows-core = "=0.101.0"` pinned (the two must match exactly, and `windows-core` has had releases without a matching `windows`). Rationale: the benchmark survey shows startup differences between native languages are a few milliseconds, so the choice is driven by safety for the COM/unsafe surface, the ecosystem for the GUI/build/CI story and single-language maintenance. C stays as the speed reference in `bench/c`.
 
 Benchmark implementations (C, Rust, C# NativeAOT, Go, Zig, PowerShell baselines) are first-class repo content under `bench/<lang>/` (user requirement): each is the best optimized version for its toolchain, with a build script, README and the common bench CLI contract, and CI compiles all of them.
 

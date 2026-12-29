@@ -86,9 +86,9 @@ The exe is console subsystem (there is no `#![windows_subsystem]` attribute):
 - Shells wait for it, and redirection and capture work, including PowerShell `$x = & ta-rs.exe list`.
 - On Windows 11 24H2+, a launch from a GUI process (G HUB, Explorer) gets no console window because of the manifest.
 
-Dependencies are `windows = "=0.62.2"` and `windows-core = "=0.62.2"`, both pinned exactly:
+Dependencies are `windows = "=0.101.0"` and `windows-core = "=0.101.0"`, both pinned exactly:
 - `#[interface]` expands to `::windows_core` paths, so `windows-core` must be a direct dependency.
-- `windows-core` 0.100 has no matching `windows` release.
+- `windows-core` must match `windows` exactly, and has had releases (such as 0.100) without a matching one.
 
 Only the needed Win32 features are enabled; each one is commented in `Cargo.toml`.
 
@@ -124,7 +124,7 @@ dumpbin /headers target\release\ta-rs.exe | findstr /i subsystem      # 3 subsys
 mt -nologo "-inputresource:target\release\ta-rs.exe;#1" -out:check.manifest
 ```
 
-Build facts on the reference machine (rustc 1.99.0, windows 0.62.2):
+Build facts for the measured build on the reference machine (rustc 1.99.0, windows 0.62.2):
 - Size: 250,368 bytes.
 - Imports: `kernel32`, `ole32`, `combase`, `ntdll` and `api-ms-win-core-synch-l1-2-0` (std's `WaitOnAddress`).
 - No `vcruntime140.dll`, `oleaut32.dll` or `propsys.dll`.

@@ -36,9 +36,9 @@ use crate::error::{Failure, Step};
 use crate::policy::PolicyConfig;
 
 /// `HRESULT_FROM_WIN32(ERROR_NOT_FOUND)` = `0x80070490`: unknown endpoint id,
-/// or no default endpoint. (`windows` 0.62 only exports an unrelated
+/// or no default endpoint. (The `windows` crate only exports an unrelated
 /// `E_NOTFOUND` from its `HtmlHelp` module, so it is built here.)
-const E_NOTFOUND: HRESULT = HRESULT::from_win32(ERROR_NOT_FOUND.0);
+const E_NOTFOUND: HRESULT = ERROR_NOT_FOUND.to_hresult();
 
 /// The roles set by `set`, in the contract's order, each with the step name
 /// reported if its call fails. The three calls are not atomic, so a failure
@@ -352,7 +352,7 @@ fn friendly_name(device: &IMMDevice) -> Result<String, Failure> {
     };
 
     // SAFETY: `value` is a valid PROPVARIANT owned by us; clearing frees the
-    // string and resets it to VT_EMPTY. (windows 0.62's PROPVARIANT also
+    // string and resets it to VT_EMPTY. (The windows crate's PROPVARIANT also
     // implements Drop with PropVariantClear; clearing an already-empty
     // PROPVARIANT is a no-op, so this is not a double free. The explicit call
     // keeps the release point visible and checks its HRESULT.)

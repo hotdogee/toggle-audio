@@ -554,7 +554,7 @@ mod tests {
         let failure = |_: &str| {
             Err(Error::Com {
                 call: "IMMDeviceEnumerator::GetDevice",
-                hr: windows_core::HRESULT::from_win32(5),
+                hr: windows_core::WIN32_ERROR(5).to_hresult(),
             })
         };
         let result = locate(&stable(A, "n", STABLE), failure);
@@ -698,7 +698,7 @@ mod tests {
         let failure = |_: &str| {
             Err(Error::Com {
                 call: "IPropertyStore::GetValue",
-                hr: windows_core::HRESULT::from_win32(5),
+                hr: windows_core::WIN32_ERROR(5).to_hresult(),
             })
         };
         let mut config = config_with(device(A, "a"), stable(B, "b", ""));
@@ -851,7 +851,7 @@ mod tests {
         let (device1, device2) = devices();
         let failure = || Error::Com {
             call: "IMMDeviceEnumerator::GetDevice",
-            hr: windows_core::HRESULT::from_win32(5), // E_ACCESSDENIED
+            hr: windows_core::WIN32_ERROR(5).to_hresult(), // E_ACCESSDENIED
         };
 
         // Failing on the preferred device stops before the fallback is consulted.
