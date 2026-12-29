@@ -175,7 +175,7 @@ Because SignPath repacks the MSI, the workflow checks the signed MSI again (sign
 
 ## winget
 
-Package identifier: `Hotdogee.ToggleAudio`. The first submission to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) is [pull request #446595](https://github.com/microsoft/winget-pkgs/pull/446595) (manifest schema 1.28.0, three files: version, defaultLocale, installer). The manifests for each released version are kept under `installer/winget/<version>/` and validated with `winget validate --manifest installer/winget/<version>`. Later releases are submitted by `.github/workflows/winget.yml` (vedantmgoyal9/winget-releaser), which needs a classic personal access token with the `public_repo` scope stored as the `WINGET_TOKEN` repository secret and a fork of winget-pkgs under the same account (created by the first `wingetcreate submit`).
+Package identifier: `Hotdogee.ToggleAudio`. The first submission to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) is [pull request #446595](https://github.com/microsoft/winget-pkgs/pull/446595) (manifest schema 1.28.0, three files: version, defaultLocale, installer). The manifests for each released version are kept under `installer/winget/<version>/` and validated with `winget validate --manifest installer/winget/<version>`. Later releases are submitted by `.github/workflows/winget.yml` (vedantmgoyal9/winget-releaser), which `release.yml` calls after publishing. It needs a classic personal access token with the `public_repo` and `workflow` scopes stored as the `WINGET_TOKEN` repository secret, and a fork of winget-pkgs under the same account (created by the first `wingetcreate submit`). Without `workflow`, syncing the fork fails as soon as winget-pkgs changes one of its own workflow files. To retry a submission, run the `winget` workflow by hand with the release tag.
 
 Fields that stay the same in every release:
 
@@ -222,7 +222,7 @@ $v.Fetch().StringData(1)
 
 `build-msi.ps1` also prints it. winget supplies the silent switches for `wix` installers itself, so the manifest needs no `InstallerSwitches`. Users who do not want the PATH entry can run `winget install Hotdogee.ToggleAudio --custom "ADDLOCAL=Main"`.
 
-Tooling: the first submission with `wingetcreate new <InstallerUrl>` (it reads the ProductCode and UpgradeCode and computes the hash), reviewed by hand. Later releases with `wingetcreate update Hotdogee.ToggleAudio -u <InstallerUrl> -v <version> --submit`, or the `vedantmgoyal9/winget-releaser` action in `release.yml` with a token that can push to a winget-pkgs fork.
+Tooling: the first submission with `wingetcreate new <InstallerUrl>` (it reads the ProductCode and UpgradeCode and computes the hash), reviewed by hand. Later releases with `wingetcreate update Hotdogee.ToggleAudio -u <InstallerUrl> -v <version> --submit`, or the `winget` workflow described above.
 
 ## Testing a real install
 

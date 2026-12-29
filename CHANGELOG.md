@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- New releases are submitted to winget. The `winget` workflow waited for a release event that GitHub does not send for releases published by another workflow, so it never ran; the release workflow now calls it.
+
 ## [0.1.1] - 2026-11-01
 
 ### Fixed

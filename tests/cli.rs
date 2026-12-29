@@ -12,7 +12,9 @@
 //! regressed, the program would show a message box and wait; [`run`] kills it after a timeout so
 //! the test fails instead of hanging.
 
-#![expect(
+// `allow`, not `expect`: since Rust 1.101 clippy.toml already covers helpers in test crates, older
+// versions still need this.
+#![allow(
     clippy::panic,
     clippy::expect_used,
     reason = "test helpers report failures by panicking, like the tests that call them"

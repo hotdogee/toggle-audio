@@ -314,7 +314,7 @@ Fields as they appeared on the form in October 2026; check them again when apply
 
 **Reputation** (keep only what is true on the day you apply):
 
-> Released 2026-10-04 (v0.1.0) on GitHub Releases with SHA-256 sums and GitHub build provenance attestations. Available through winget as `Hotdogee.ToggleAudio` (microsoft/winget-pkgs pull request #446595, merged on `<fill when applying>`). Downloads: `<fill when applying>` (GitHub Releases API). GitHub stars: `<fill when applying>`. Mentions and discussions: `<fill when applying>`.
+> Released 2026-10-04 (v0.1.0) on GitHub Releases with SHA-256 sums and GitHub build provenance attestations. Available through winget as `Hotdogee.ToggleAudio` (microsoft/winget-pkgs pull request #446595, merged on 2026-11-12). Downloads: `<fill when applying>` (GitHub Releases API). GitHub stars: `<fill when applying>`. Mentions and discussions: `<fill when applying>`.
 
 **Build process** (if SignPath asks):
 

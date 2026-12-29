@@ -444,3 +444,18 @@ jobs:
             dist/toggle-audio-${{ needs.build.outputs.version }}-x64.msi
             dist/toggle-audio-${{ needs.build.outputs.version }}-x64.zip
             dist/SHA256SUMS.txt
+
+  # Submits the published release to winget. Called from here because the release
+  # is created with GITHUB_TOKEN, whose events start no other workflow. Skipped
+  # with "publish" on dry runs. A failure does not affect the published release;
+  # re-run this job, or run the winget workflow by hand with the tag.
+  winget:
+    name: winget
+    needs: publish
+    permissions:
+      contents: read
+    uses: ./.github/workflows/winget.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}

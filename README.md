@@ -82,13 +82,11 @@ Both exes end up in `target\release\`. To build the MSI as well, see [docs/packa
 
 ### winget
 
-Submitted to microsoft/winget-pkgs as `Hotdogee.ToggleAudio` ([pull request #446595](https://github.com/microsoft/winget-pkgs/pull/446595)). Once it is merged:
-
 ```powershell
 winget install Hotdogee.ToggleAudio
 ```
 
-The manifests are kept in [`installer/winget/`](installer/winget/), and the [`winget` workflow](.github/workflows/winget.yml) submits each new release automatically.
+A new release appears in winget after Microsoft reviews it, so winget can be behind [GitHub Releases](https://github.com/hotdogee/toggle-audio/releases) for a while. The release workflow submits each release through the [`winget` workflow](.github/workflows/winget.yml).
 
 ## Quick start: bind a hotkey
 

@@ -21,7 +21,9 @@
 //! cargo test --test real_device -- --ignored toggle_round_trip
 //! ```
 
-#![expect(
+// `allow`, not `expect`: since Rust 1.101 clippy.toml already covers helpers in test crates, older
+// versions still need this.
+#![allow(
     clippy::panic,
     clippy::expect_used,
     reason = "test helpers report failures by panicking, like the tests that call them"

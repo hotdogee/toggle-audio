@@ -55,7 +55,6 @@ pub const APP_TITLE: &str = "Toggle Audio";
 /// Errors go to stderr when a console or redirected stderr is available, and to a message box
 /// otherwise, so a failed hotkey press never fails silently. Success output goes to stdout and is
 /// silent when there is no console.
-#[must_use]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "takes the collected std::env::args_os() so the binaries stay one-liners"
