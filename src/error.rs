@@ -111,11 +111,11 @@ impl Error {
     ///
     /// ```
     /// use toggle_audio::Error;
-    /// use windows_core::HRESULT;
+    /// use windows_core::WIN32_ERROR;
     ///
     /// // What a failing `IMMDeviceEnumerator::GetDevice(&id)` call returns for an unknown id.
     /// let failed: windows_core::Result<()> =
-    ///     Err(windows_core::Error::from_hresult(HRESULT::from_win32(1168)));
+    ///     Err(windows_core::Error::from_hresult(WIN32_ERROR(1168).to_hresult()));
     /// let error = failed
     ///     .map_err(Error::com("IMMDeviceEnumerator::GetDevice"))
     ///     .unwrap_err();
@@ -289,7 +289,7 @@ mod tests {
     use super::*;
 
     // HRESULT_FROM_WIN32(ERROR_NOT_FOUND) = 0x80070490.
-    const E_NOTFOUND: HRESULT = HRESULT::from_win32(1168);
+    const E_NOTFOUND: HRESULT = windows_core::WIN32_ERROR(1168).to_hresult();
 
     fn json_error() -> serde_json::Error {
         serde_json::from_str::<serde_json::Value>("{").unwrap_err()

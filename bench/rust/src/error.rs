@@ -96,7 +96,7 @@ mod tests {
     fn com_message_prints_hresult_as_eight_hex_digits() {
         let f = Failure::Com {
             step: "GetDevice",
-            hr: HRESULT::from_win32(ERROR_NOT_FOUND.0),
+            hr: ERROR_NOT_FOUND.to_hresult(),
         };
         assert_eq!(f.message(), "error: GetDevice hr=0x80070490\n");
         let f = Failure::NotActive {

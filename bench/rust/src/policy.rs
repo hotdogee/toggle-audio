@@ -24,9 +24,8 @@ use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::Media::Audio::ERole;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
 use windows::core::{GUID, HRESULT, PCWSTR};
-// `#[interface]` expands to `::windows_core::...` paths and refers to the
-// parent vtable type unqualified, so `IUnknown_Vtbl` must be in scope.
-use windows_core::{IUnknown, IUnknown_Vtbl, interface};
+// `#[interface]` expands to `::windows_core::...` paths.
+use windows_core::{IUnknown, interface};
 
 use crate::audio::ComApartment;
 use crate::error::Failure;

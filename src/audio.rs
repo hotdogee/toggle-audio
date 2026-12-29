@@ -36,7 +36,7 @@ use crate::error::{Error, Result};
 /// `E_NOTFOUND` (`HRESULT_FROM_WIN32(ERROR_NOT_FOUND)`, `0x80070490`), defined by
 /// `mmdeviceapi.h` but not by the `windows` crate. Returned for unknown endpoint ids and when
 /// there is no default device.
-const E_NOTFOUND: HRESULT = HRESULT::from_win32(ERROR_NOT_FOUND.0);
+const E_NOTFOUND: HRESULT = ERROR_NOT_FOUND.to_hresult();
 
 /// `CPolicyConfigClient` (AudioSes.dll), which implements [`IPolicyConfig`] on Windows 7 and later.
 const CLSID_POLICY_CONFIG_CLIENT: GUID = GUID::from_u128(0x870a_f99c_171d_4f9e_af0d_e63d_f40c_2bc9);
@@ -580,15 +580,11 @@ impl PolicyConfig {
 /// PDB symbols of AudioSes.dll 10.0.26100 (`docs/research/core-audio-api.md` section B.2).
 mod policy_config {
     #![expect(non_snake_case, reason = "method names mirror the native COM vtable")]
-    #![expect(
-        clippy::transmute_ptr_to_ptr,
-        reason = "emitted by the windows_core::interface macro expansion"
-    )]
 
     use std::ffi::c_void;
 
     use windows::Win32::Media::Audio::ERole;
-    use windows_core::{HRESULT, IUnknown, IUnknown_Vtbl, PCWSTR, interface};
+    use windows_core::{HRESULT, IUnknown, PCWSTR, interface};
 
     /// `IPolicyConfig` (Windows 7 through 11), implemented by `CPolicyConfigClient`.
     #[interface("f8679f50-850a-41cf-9c72-430f290290c8")]
