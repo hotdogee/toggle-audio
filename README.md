@@ -6,6 +6,9 @@
 [![Release](https://img.shields.io/github/v/release/hotdogee/toggle-audio?include_prereleases&sort=semver)](https://github.com/hotdogee/toggle-audio/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6.svg)](#compatibility)
+[![Made in Taiwan](https://img.shields.io/badge/made%20in-Taiwan-009A00.svg?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI%2BPHBhdGggZmlsbD0iI2ZlMDAwMCIgZD0iTTAgMGg2MHY0MEgweiIvPjxwYXRoIGZpbGw9IiMwMDAwOTUiIGQ9Ik0wIDBoMzB2MjBIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTUgMi41TDE4Ljc1IDE2LjVMOC41MDUgNi4yNUwyMi41IDEwTDguNTA1IDEzLjc1TDE4Ljc1IDMuNTA1TDE1IDE3LjVMMTEuMjUgMy41MDVMMjEuNSAxMy43NUw3LjUgMTBMMjEuNSA2LjI1TDExLjI1IDE2LjV6Ii8%2BPGNpcmNsZSBjeD0iMTUiIGN5PSIxMCIgcj0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwMDk1IiBzdHJva2Utd2lkdGg9Ii41Ii8%2BPC9zdmc%2B)](https://en.wikipedia.org/wiki/Taiwan)
+
+I made this so that one key on my Logitech G915 flips the sound between my Bluetooth headphones and my speakers, instead of multiple clicks through Windows Sound settings.
 
 Toggle Audio does one thing: each run switches the Windows default playback device between the two outputs you picked (say, speakers and headphones), then exits. It is a native x64 executable with no runtime, no tray icon and no background process, made to sit behind a macro key in Logitech G HUB, Stream Deck, AutoHotkey or a Windows shortcut. A full toggle takes **40 ms** (median), against **887 ms** for the PowerShell script packaged with ps2exe that it replaces, which makes it **about 22 times faster**. Listing the devices takes 19 ms. Measured on a Ryzen 9 7950X with Windows 11 (build 26300); see [Performance](#performance).
 
